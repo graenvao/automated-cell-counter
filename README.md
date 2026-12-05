@@ -41,6 +41,16 @@ python scripts/04_count_and_overlay.py
 python scripts/05_export_data.py
 ```
 
+### Streamlit app
+
+After installing the dependencies, start the local app from the project root.
+
+```powershell
+python -m streamlit run app.py
+```
+
+Upload a TIFF, PNG, or JPEG to see its nucleus count and contour overlay and download its measurements as a CSV.
+
 ## Results
 
 The example image yielded **91 retained nuclei** after area filtering. The [final overlay](output/04_final_count.png) shows their green contours. The [cleaned mask](output/02_threshold.png) and [watershed visualization](output/03_watershed.png) show the intermediate segmentation results.
