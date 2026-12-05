@@ -1,4 +1,6 @@
-# Automated Cell Nuclei Segmentation (BBBC039 Dataset)
+# Automated Cell Counter 🧬
+
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://automated-cell-counter-graenvao.streamlit.app/)
 
 This project uses OpenCV and scikit-image to segment and count cell nuclei in fluorescence microscopy images. The pipeline processes one 16-bit TIFF and exports an outline overlay and per-nucleus measurements. The sample comes from the DNA channel of a U2OS cell imaging screen. [BBBC039 dataset](https://bbbc.broadinstitute.org/BBBC039)
 
