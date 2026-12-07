@@ -1,10 +1,14 @@
+**🌐 Language:** **English** | [中文](./README.zh-CN.md) | [Bahasa Indonesia](./README.id.md)
+
 # Automated Cell Counter 🧬
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://automated-cell-counter-graenvao.streamlit.app/)
 
 This project uses OpenCV and scikit-image to segment and count cell nuclei in fluorescence microscopy images. The pipeline processes one 16-bit TIFF and exports an outline overlay and per-nucleus measurements. The sample comes from the DNA channel of a U2OS cell imaging screen. [BBBC039 dataset](https://bbbc.broadinstitute.org/BBBC039)
 
-## Project layout
+---
+
+## Project Layout
 
 | Path | Contents |
 | --- | --- |
@@ -13,7 +17,7 @@ This project uses OpenCV and scikit-image to segment and count cell nuclei in fl
 | `data/` | Local input images, including `sample_image.tif` |
 | `output/` | Generated images, segmentation labels, and measurements |
 
-## Pipeline steps
+## Pipeline Steps
 
 | Step | Script | Processing | Output in `output/` |
 | --- | --- | --- | --- |
@@ -23,7 +27,7 @@ This project uses OpenCV and scikit-image to segment and count cell nuclei in fl
 | 4. Count | `04_count_and_overlay.py` | Count regions with areas from 50 to 1,500 pixels inclusive and trace their contours in green on the original image. | `04_final_count.png` |
 | 5. Export | `05_export_data.py` | Apply the same area filter and export the label ID, area, perimeter, and centroid of each retained region. | `cell_metrics.csv` |
 
-## How to run
+## How to Run
 
 Use Python 3.11 and run these commands from the project root. Create and activate a virtual environment.
 
@@ -43,7 +47,7 @@ python scripts/04_count_and_overlay.py
 python scripts/05_export_data.py
 ```
 
-### Streamlit app
+### Streamlit App
 
 After installing the dependencies, start the local app from the project root.
 
