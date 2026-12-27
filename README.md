@@ -4,7 +4,7 @@
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://automated-cell-counter-graenvao.streamlit.app/)
 
-This project uses OpenCV and scikit-image to segment and count cell nuclei in fluorescence microscopy images. The pipeline processes one 16-bit TIFF and exports an outline overlay and per-nucleus measurements. The sample comes from the DNA channel of a U2OS cell imaging screen. [BBBC039 dataset](https://bbbc.broadinstitute.org/BBBC039)
+This project uses OpenCV and scikit-image to segment and count cell nuclei in fluorescence microscopy images. Its interactive workbench provides configurable segmentation, per-object quality control, calibrated morphology, and reproducible exports. The sample comes from the DNA channel of a U2OS cell imaging screen. [BBBC039 dataset](https://bbbc.broadinstitute.org/BBBC039)
 
 ---
 
@@ -12,10 +12,12 @@ This project uses OpenCV and scikit-image to segment and count cell nuclei in fl
 
 | Path | Contents |
 | --- | --- |
-| `scripts/` | Five numbered Python scripts, run in order |
+| `scripts/` | Five numbered legacy scripts, the shared segmentation pipeline, and the workbench analysis module |
 | `requirements.txt` | Direct Python dependencies pinned to the tested versions |
 | `data/` | Local input images, including `sample_image.tif` |
-| `output/` | Generated images, segmentation labels, and measurements |
+| `output/` | Generated legacy reference images, segmentation labels, and measurements |
+| `app.py` | Interactive Streamlit workbench |
+| `tests/` | Scientific regressions and Streamlit workflow checks |
 
 ## Pipeline Steps
 
@@ -55,7 +57,27 @@ After installing the dependencies, start the local app from the project root.
 python -m streamlit run app.py
 ```
 
-Upload a TIFF, PNG, or JPEG to see its nucleus count and contour overlay and download its measurements as a CSV.
+The app opens directly on the original BBBC039 reference field, with two additional bundled fields available. Upload a TIFF, PNG, or JPEG (single plane; 8- or 16-bit integer; maximum four million pixels and 20 MiB) to analyze your own image.
+
+- Adjustable polarity, morphological opening, marker spacing, area filtering, and optional border exclusion.
+- Five aligned image layers: raw, threshold, retained labels, overlay, and QC overlay distinguishing retained (cyan) from rejected (amber) objects.
+- Object inspector with crop, unique watershed ID, centroid, area, native grayscale intensity, eccentricity, and rejection reason.
+- Size distribution and area/intensity scatter plot; CSV and interactive candidate tables.
+- Optional user-entered isotropic pixel size (µm/px). Without calibration, physical units are not inferred.
+- Analysis ZIP: retained and all-candidate CSVs, QC overlay and threshold mask PNGs, lossless int32 retained-label NPY, and JSON manifest with settings, source SHA-256, dimensions, dtype, counts, and calibration.
+- Analysis is limited to the active app session; uploaded files are processed by the app server. Do not upload confidential or identifiable specimens to a public demo.
+
+### Verification
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The regression tests compare the entire sample watershed label array with the stored labels and all five legacy measurements for each of the 91 retained objects. Tests also cover a synthetic field with edge-touching nuclei, explicit dark foreground, calibration, image input validation, blank images, label identity, archive integrity, and interactive Streamlit controls. The pinned direct dependencies were tested on Python 3.12. To run optional desktop/mobile browser checks, install Playwright separately, start the local Streamlit app, and run `python tests/browser_smoke.py --url http://127.0.0.1:8501 --output qa`.
+
+### Scope and limitations
+
+This is a classical computer-vision research/demo tool, not a neural network, validated cell-counting assay, or clinical diagnostic. Counts depend on imaging conditions, thresholds, marker spacing and area criteria; merged, split or clipped nuclei are possible. Inspect the QC view before using the measurements. Dataset counts are algorithm outputs, not ground-truth accuracy. Mean intensity is native grayscale, not calibrated fluorescence; perimeter is a regionprops pixel estimate. Physical units assume square pixels and require a supplied pixel size. A TIFF stack must be reduced to the desired plane before analysis.
 
 ## Results
 

@@ -55,7 +55,18 @@ Setelah menginstal dependensi, jalankan aplikasi lokal dari root proyek.
 python -m streamlit run app.py
 ```
 
-Unggah TIFF, PNG, atau JPEG untuk melihat jumlah inti sel dan overlay konturnya, serta unduh pengukurannya sebagai CSV.
+Aplikasi langsung menampilkan bidang referensi BBBC039 asli dan dua bidang tambahan. Unggah TIFF, PNG, atau JPEG (satu bidang; integer 8 atau 16 bit; maksimum empat juta piksel dan 20 MiB).
+
+- Atur polaritas, opening morfologi, jarak penanda, batas luas, serta pengecualian objek di tepi gambar.
+- Lima mode visual: gambar asli, threshold, label, overlay, dan QC (sian = dipertahankan, jingga = ditolak).
+- Inspeksi per objek: potongan gambar, ID watershed, centroid, luas, intensitas asli, eksentrisitas, serta alasan penolakan.
+- Grafik distribusi luas dan hubungan luas–intensitas; tabel kandidat dan CSV.
+- Kalibrasi ukuran piksel isotropik opsional. Tanpa kalibrasi, satuan fisik tidak diperkirakan.
+- ZIP berisi CSV, overlay QC, mask, label int32 NPY, serta manifest JSON (parameter, SHA-256 sumber, dimensi, tipe data, jumlah, kalibrasi).
+
+Jalankan pengujian dengan `python -m unittest discover -s tests -v`. Pengujian membandingkan seluruh array label dan lima pengukuran lama dari 91 inti yang dipertahankan, serta menguji input tak valid, kalibrasi, filter, ekspor, dan interaksi aplikasi. Dependensi yang disematkan diuji pada Python 3.12.
+
+Aplikasi ini adalah alat penelitian/demo berbasis visi komputer klasik; bukan alat diagnostik atau metode penghitungan sel yang tervalidasi. Jumlah bergantung pada kualitas citra dan parameter. Periksa QC untuk inti yang menyatu, terpisah, atau terpotong. Hasil dataset bukan akurasi terhadap ground truth. Satuan fisik memerlukan ukuran piksel isotropik; intensitas tidak dikalibrasi. Unggahan diproses oleh server aplikasi dalam sesi aktif; jangan unggah sampel sensitif atau dapat diidentifikasi ke demo publik.
 
 ## Hasil
 
